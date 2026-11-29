@@ -1,10 +1,11 @@
 import { Component,inject,signal,computed,OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { KeyValuePipe } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { resources,RecordData } from '../../models/resource.model';
 import { DataGridComponent } from '../../components/data-grid/data-grid.component';
-@Component({standalone:true,imports:[FormsModule,DataGridComponent],templateUrl:'./resource-page.component.html'})
+@Component({standalone:true,imports:[FormsModule,KeyValuePipe,DataGridComponent],templateUrl:'./resource-page.component.html'})
 export class ResourcePageComponent implements OnInit {
  private route=inject(ActivatedRoute);private api=inject(ApiService);
  key=signal('cases');resource=computed(()=>resources.find(r=>r.key===this.key())!);
